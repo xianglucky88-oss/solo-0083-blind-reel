@@ -1,0 +1,294 @@
+{
+  "name": "solo-0083-blind-reel",
+  "project_shape": "frontend",
+  "workflows": [
+    {
+      "id": "import",
+      "name": "导入两版素材",
+      "entry": "room/app.js",
+      "steps": [
+        "导入两版素材",
+        "接受两版声道和采样率相同的 PCM16"
+      ],
+      "success": "接受两版声道和采样率相同的 PCM16",
+      "failure": "取两者共同有效长度",
+      "verification": "npm run demo -- import",
+      "module_ids": [
+        "wave",
+        "format",
+        "pcm",
+        "compatibility"
+      ]
+    },
+    {
+      "id": "range",
+      "name": "同位裁切",
+      "entry": "room/app.js",
+      "steps": [
+        "同位裁切",
+        "两版按同一实际样点范围裁切"
+      ],
+      "success": "两版按同一实际样点范围裁切",
+      "failure": "低于 0.1 秒或越过共同长度时拒绝",
+      "verification": "npm run demo -- range",
+      "module_ids": [
+        "range",
+        "prepare",
+        "clip",
+        "compatibility"
+      ]
+    },
+    {
+      "id": "offset",
+      "name": "去直流偏置",
+      "entry": "room/app.js",
+      "steps": [
+        "去直流偏置",
+        "按各声道去均值后计算电平"
+      ],
+      "success": "按各声道去均值后计算电平",
+      "failure": "先裁切后归零，范围改变需重新量测",
+      "verification": "npm run demo -- offset",
+      "module_ids": [
+        "baseline",
+        "prepare",
+        "clip",
+        "measure"
+      ]
+    },
+    {
+      "id": "matching",
+      "name": "匹配试听电平",
+      "entry": "room/app.js",
+      "steps": [
+        "匹配试听电平",
+        "双版本等 RMS，峰值不溢出"
+      ],
+      "success": "双版本等 RMS，峰值不溢出",
+      "failure": "峰值余量不足时共同降低目标",
+      "verification": "npm run demo -- matching",
+      "module_ids": [
+        "prepare",
+        "measure",
+        "gains",
+        "scale"
+      ]
+    },
+    {
+      "id": "order",
+      "name": "平衡盲轮",
+      "entry": "room/app.js",
+      "steps": [
+        "平衡盲轮",
+        "每场隐藏的 A/B 各占一半"
+      ],
+      "success": "每场隐藏的 A/B 各占一半",
+      "failure": "启动后轮盘固定",
+      "verification": "npm run demo -- order",
+      "module_ids": [
+        "order",
+        "session",
+        "random",
+        "policy"
+      ]
+    },
+    {
+      "id": "switch",
+      "name": "同位切换",
+      "entry": "room/app.js",
+      "steps": [
+        "同位切换",
+        "三路试听保持当前试听游标"
+      ],
+      "success": "三路试听保持当前试听游标",
+      "failure": "结束和作答时播放回到选区起点",
+      "verification": "npm run demo -- switch",
+      "module_ids": [
+        "session",
+        "prepare",
+        "order",
+        "transport"
+      ]
+    },
+    {
+      "id": "answer",
+      "name": "锁定单轮",
+      "entry": "room/app.js",
+      "steps": [
+        "锁定单轮",
+        "答案记录一次并切换到下一轮"
+      ],
+      "success": "答案记录一次并切换到下一轮",
+      "failure": "提交结束后禁止继续作答",
+      "verification": "npm run demo -- answer",
+      "module_ids": [
+        "session",
+        "answers",
+        "order",
+        "receipt"
+      ]
+    },
+    {
+      "id": "reveal",
+      "name": "完整揭晓",
+      "entry": "room/app.js",
+      "steps": [
+        "完整揭晓",
+        "全轮提交后解锁身份和分数"
+      ],
+      "success": "全轮提交后解锁身份和分数",
+      "failure": "提前访问结果会拒绝",
+      "verification": "npm run demo -- reveal",
+      "module_ids": [
+        "session",
+        "answers",
+        "receipt",
+        "chance"
+      ]
+    },
+    {
+      "id": "chance",
+      "name": "计算随机判别",
+      "entry": "room/app.js",
+      "steps": [
+        "计算随机判别",
+        "按给定答案分布精确计算随机尾概率"
+      ],
+      "success": "按给定答案分布精确计算随机尾概率",
+      "failure": "同一按键反复猜也不能通过概率分析制造优势",
+      "verification": "npm run demo -- chance",
+      "module_ids": [
+        "receipt",
+        "chance",
+        "combinations",
+        "answers"
+      ]
+    },
+    {
+      "id": "receipt",
+      "name": "结果收据",
+      "entry": "room/app.js",
+      "steps": [
+        "结果收据",
+        "闭卷记录轮次、身份、电平和区间"
+      ],
+      "success": "闭卷记录轮次、身份、电平和区间",
+      "failure": "收据副本修改不会倒写内部会话",
+      "verification": "npm run demo -- receipt",
+      "module_ids": [
+        "receipt",
+        "session",
+        "prepare",
+        "answers"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "answers",
+      "path": "listening/answers.js"
+    },
+    {
+      "id": "baseline",
+      "path": "listening/baseline.js"
+    },
+    {
+      "id": "chance",
+      "path": "listening/chance.js"
+    },
+    {
+      "id": "chunk-id",
+      "path": "listening/chunk-id.js"
+    },
+    {
+      "id": "clip",
+      "path": "listening/clip.js"
+    },
+    {
+      "id": "combinations",
+      "path": "listening/combinations.js"
+    },
+    {
+      "id": "compatibility",
+      "path": "listening/compatibility.js"
+    },
+    {
+      "id": "format",
+      "path": "listening/format.js"
+    },
+    {
+      "id": "gains",
+      "path": "listening/gains.js"
+    },
+    {
+      "id": "measure",
+      "path": "listening/measure.js"
+    },
+    {
+      "id": "order",
+      "path": "listening/order.js"
+    },
+    {
+      "id": "pcm",
+      "path": "listening/pcm.js"
+    },
+    {
+      "id": "policy",
+      "path": "listening/policy.js"
+    },
+    {
+      "id": "prepare",
+      "path": "listening/prepare.js"
+    },
+    {
+      "id": "random",
+      "path": "listening/random.js"
+    },
+    {
+      "id": "range",
+      "path": "listening/range.js"
+    },
+    {
+      "id": "receipt",
+      "path": "listening/receipt.js"
+    },
+    {
+      "id": "scale",
+      "path": "listening/scale.js"
+    },
+    {
+      "id": "sections",
+      "path": "listening/sections.js"
+    },
+    {
+      "id": "session",
+      "path": "listening/session.js"
+    },
+    {
+      "id": "wave",
+      "path": "listening/wave.js"
+    },
+    {
+      "id": "pair-view",
+      "path": "room/pair-view.js"
+    },
+    {
+      "id": "transport",
+      "path": "room/transport.js"
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "import",
+      "range",
+      "offset",
+      "matching",
+      "order",
+      "switch",
+      "answer",
+      "reveal",
+      "chance",
+      "receipt"
+    ]
+  }
+}
