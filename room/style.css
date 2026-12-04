@@ -12,4 +12,5 @@ button, input, select { font: inherit; }
 button { border: 1px solid #81683e; border-radius: 4px; padding: 5px 10px; background: #f6e6bb; color: #34230c; cursor: pointer; }
 button:disabled { opacity: .5; cursor: default; }
 input[type=number] { width: 6em; }
+input.text-input { width: 16em; }
 input[type=file] { max-width: 15em; }

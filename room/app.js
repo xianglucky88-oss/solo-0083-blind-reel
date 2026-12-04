@@ -1,17 +1,27 @@
 import { showPair } from './pair-view.js';
 import { prepare } from '../listening/prepare.js';
 import { openSession } from '../listening/session.js';
+import { prepareFade } from '../listening/fade-prepare.js';
+import { openFadeSession } from '../listening/fade-session.js';
 import { sample } from './sample.js';
 import { loadPair } from './pair.js';
 import { transport } from './transport.js';
 import { reveal } from './results.js';
+import { revealFade } from './fade-results.js';
 import { exportReceipt } from './export.js';
 const el = id => document.getElementById(id);
 const audio = transport(), setup = el('setup');
-let a, b, session = null, rate, listened = new Set();
+let a, b, session = null, mode = 'normal', rate, listened = new Set();
 function setPair(pair, label) {
   showPair(pair, label, { label: el('pair'), start: el('start'), end: el('end') });
+  el('fade-start').value = el('start').value;
+  el('fade-end').value = el('end').value;
   [a, b] = pair;
+}
+function syncMode() {
+  mode = el('mode').value;
+  el('normal-fields').hidden = mode !== 'normal';
+  el('fade-fields').hidden = mode !== 'fade';
 }
 function state() {
   const s = session?.status();
@@ -27,9 +37,21 @@ function state() {
 function start(event) {
   event.preventDefault();
   attempt(() => {
-    const prepared = prepare(a, b, { start: Number(el('start').value), end: Number(el('end').value) });
-    session = openSession(prepared, Number(el('rounds').value));
-    rate = prepared.rate;
+    if (mode === 'fade') {
+      const ratios = el('ratios').value.split(',').map(value => Number(value.trim()));
+      const prepared = prepareFade(a, b, {
+        start: Number(el('fade-start').value),
+        end: Number(el('fade-end').value),
+        ratios,
+        budget: Number(el('budget').value)
+      });
+      session = openFadeSession(prepared);
+      rate = prepared.rate;
+    } else {
+      const prepared = prepare(a, b, { start: Number(el('start').value), end: Number(el('end').value) });
+      session = openSession(prepared, Number(el('rounds').value));
+      rate = prepared.rate;
+    }
     el('result').replaceChildren();
     listened = new Set();
     state();
@@ -46,6 +68,7 @@ el('import').onclick = () => attempt(async () => {
   finally { state(); }
 });
 el('demo').onclick = () => attempt(() => setPair(sample(), '四秒合成片段'));
+el('mode').onchange = () => { syncMode(); };
 el('start-form').onsubmit = start;
 el('listen').onclick = event => {
   const { source, guess, stop } = event.target.dataset;
@@ -63,11 +86,16 @@ el('listen').onclick = event => {
   if (guess) {
     audio.stop(); session.submit(guess); listened = new Set();
     el('status').textContent = '作答已记录';
-    if (session.status().phase === 'revealed') reveal(el('result'), session.result());
+    if (session.status().phase === 'revealed') {
+      const result = session.result();
+      if (result.mode === 'fade') revealFade(el('result'), result);
+      else reveal(el('result'), result);
+    }
     state();
   }
 };
 el('reset').onclick = () => { audio.stop(); session = null; el('status').textContent = ''; state(); };
 el('download').onclick = () => exportReceipt(session.result());
+syncMode();
 setPair(sample(), '四秒合成片段');
 state();

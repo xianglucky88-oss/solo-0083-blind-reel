@@ -181,6 +181,81 @@
         "prepare",
         "answers"
       ]
+    },
+    {
+      "id": "fadePlan",
+      "name": "渐弱探索调度",
+      "entry": "room/app.js",
+      "steps": [
+        "渐弱盲听加独立确认",
+        "锁定由弱到强的混合比例和探索块预算",
+        "先试最强档并在预算内寻找更弱可分辨档"
+      ],
+      "success": "每档最多一次，最弱通过档可进入独立确认",
+      "failure": "预算耗尽仍有未测档时停止并清楚标出",
+      "verification": "npm run demo -- fadePlan",
+      "module_ids": [
+        "fade-plan",
+        "fade-policy",
+        "fade-ratios"
+      ]
+    },
+    {
+      "id": "fadeMatch",
+      "name": "渐弱电平匹配",
+      "entry": "room/app.js",
+      "steps": [
+        "渐弱盲听加独立确认",
+        "每档按比例混合同位 B 与余下 A，两路去直流",
+        "全部候选档共用同一尽可能高的目标 RMS"
+      ],
+      "success": "不超过原目标且任一声道峰值不超原上限",
+      "failure": "任一档静音不能匹配便拒绝开场",
+      "verification": "npm run demo -- fadeMatch",
+      "module_ids": [
+        "fade-prepare",
+        "fade-ratios",
+        "measure",
+        "baseline",
+        "policy"
+      ]
+    },
+    {
+      "id": "fadeBudget",
+      "name": "渐弱独立确认失败",
+      "entry": "room/app.js",
+      "steps": [
+        "渐弱盲听加独立确认",
+        "探索通过档后用最弱通过档做独立确认",
+        "确认块四轮独立重新抽签"
+      ],
+      "success": "至少三中才算本场复核成功",
+      "failure": "确认没过只报告本场未能复核，探索命中不并入",
+      "verification": "npm run demo -- fadeBudget",
+      "module_ids": [
+        "fade-session",
+        "fade-plan",
+        "chance",
+        "answers"
+      ]
+    },
+    {
+      "id": "fadeWeakest",
+      "name": "最弱档通过后确认",
+      "entry": "room/app.js",
+      "steps": [
+        "渐弱盲听加独立确认",
+        "预算内持续探索更弱档位",
+        "最弱档通过后用该档独立确认"
+      ],
+      "success": "确认通过则本场复核成功",
+      "failure": "无通过档直接结束且不产生确认块",
+      "verification": "npm run demo -- fadeWeakest",
+      "module_ids": [
+        "fade-session",
+        "fade-plan",
+        "fade-policy"
+      ]
     }
   ],
   "modules": [
@@ -211,6 +286,26 @@
     {
       "id": "compatibility",
       "path": "listening/compatibility.js"
+    },
+    {
+      "id": "fade-policy",
+      "path": "listening/fade-policy.js"
+    },
+    {
+      "id": "fade-ratios",
+      "path": "listening/fade-ratios.js"
+    },
+    {
+      "id": "fade-prepare",
+      "path": "listening/fade-prepare.js"
+    },
+    {
+      "id": "fade-plan",
+      "path": "listening/fade-plan.js"
+    },
+    {
+      "id": "fade-session",
+      "path": "listening/fade-session.js"
     },
     {
       "id": "format",
@@ -273,6 +368,10 @@
       "path": "room/pair-view.js"
     },
     {
+      "id": "fade-results",
+      "path": "room/fade-results.js"
+    },
+    {
       "id": "transport",
       "path": "room/transport.js"
     }
@@ -288,7 +387,11 @@
       "answer",
       "reveal",
       "chance",
-      "receipt"
+      "receipt",
+      "fadePlan",
+      "fadeMatch",
+      "fadeBudget",
+      "fadeWeakest"
     ]
   }
 }

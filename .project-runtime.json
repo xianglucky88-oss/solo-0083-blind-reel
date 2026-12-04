@@ -46,6 +46,22 @@
     {
       "workflow_id": "receipt",
       "command": "npm run demo -- receipt"
+    },
+    {
+      "workflow_id": "fadePlan",
+      "command": "npm run demo -- fadePlan"
+    },
+    {
+      "workflow_id": "fadeMatch",
+      "command": "npm run demo -- fadeMatch"
+    },
+    {
+      "workflow_id": "fadeBudget",
+      "command": "npm run demo -- fadeBudget"
+    },
+    {
+      "workflow_id": "fadeWeakest",
+      "command": "npm run demo -- fadeWeakest"
     }
   ]
 }
