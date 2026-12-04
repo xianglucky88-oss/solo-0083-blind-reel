@@ -46,6 +46,30 @@
     {
       "workflow_id": "receipt",
       "command": "npm run demo -- receipt"
+    },
+    {
+      "workflow_id": "crossprepare",
+      "command": "npm run demo -- crossprepare"
+    },
+    {
+      "workflow_id": "crossdesign",
+      "command": "npm run demo -- crossdesign"
+    },
+    {
+      "workflow_id": "crossanswer",
+      "command": "npm run demo -- crossanswer"
+    },
+    {
+      "workflow_id": "crossreveal",
+      "command": "npm run demo -- crossreveal"
+    },
+    {
+      "workflow_id": "crosschance",
+      "command": "npm run demo -- crosschance"
+    },
+    {
+      "workflow_id": "crossverify",
+      "command": "npm run crosscheck"
     }
   ]
 }

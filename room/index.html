@@ -1,4 +1,64 @@
-<!doctype html><html lang="zh-CN"><head><base href="/room/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>双带盲听室</title><link rel="stylesheet" href="style.css"></head><body><main><header><h1>双带盲听室</h1><output id="count"></output></header>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双带盲听室 · 耳 × 原声道交叉实验</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1>双带盲听室</h1><output id="count"></output></header>
+<nav class="mode-tabs" role="tablist" aria-label="实验模式">
+  <button type="button" class="mode-tab active" id="tab-ordinary" data-mode="ordinary" role="tab" aria-selected="true">普通盲听</button>
+  <button type="button" class="mode-tab" id="tab-cross" data-mode="cross" role="tab" aria-selected="false">交叉实验：原声道 × 输出耳</button>
+</nav>
+
+<div id="panel-ordinary" class="mode-panel" role="tabpanel" aria-label="普通盲听">
 <form id="start-form"><fieldset id="setup"><legend>试听片段</legend><p id="pair"></p><div class="fields"><label>A <input id="a" type="file" accept=".wav"></label><label>B <input id="b" type="file" accept=".wav"></label><button type="button" id="import">装入 A/B</button><button type="button" id="demo">载入样音</button></div>
 <div class="fields"><label>起点秒 <input id="start" type="number" min="0" step="any" required></label><label>终点秒 <input id="end" type="number" min=".1" step="any" required></label><label>听测轮数 <select id="rounds"><option>4</option><option>8</option><option>12</option><option>16</option><option>20</option><option>24</option></select></label><button>开始匹配并盲听</button></div></fieldset></form>
-<fieldset id="listen"><legend>同位试听</legend><div class="deck"><button data-source="A">试听 A</button><button data-source="B">试听 B</button><button data-source="X">试听 X</button></div><button data-stop="yes">停止并回到片段开头</button><div class="answer"><button id="answer-a" data-guess="A">X 是 A</button><button id="answer-b" data-guess="B">X 是 B</button></div></fieldset><button id="reset" hidden>放弃本场</button><p id="status" role="status"></p><section id="result" aria-live="polite"></section><button id="download" hidden>下载听测结果</button></main><script type="module" src="app.js"></script></body></html>
+<fieldset id="listen"><legend>同位试听</legend><div class="deck"><button data-source="A">试听 A</button><button data-source="B">试听 B</button><button data-source="X">试听 X</button></div><button data-stop="yes">停止并回到片段开头</button><div class="answer"><button id="answer-a" data-guess="A">X 是 A</button><button id="answer-b" data-guess="B">X 是 B</button></div></fieldset><button id="reset" hidden>放弃本场</button><p id="status" role="status"></p><section id="result" aria-live="polite"></section><button id="download" hidden>下载听测结果</button>
+</div>
+
+<section id="panel-cross" class="mode-panel" role="tabpanel" aria-label="交叉实验" hidden>
+<form id="x-start-form">
+<fieldset id="x-setup">
+<legend>交叉选段与素材（两份相同采样率的立体声 WAV）</legend>
+<p id="x-pair"></p>
+<div class="fields">
+<label>素材 A <input id="x-a" type="file" accept=".wav,audio/wav"></label>
+<label>素材 B <input id="x-b" type="file" accept=".wav,audio/wav"></label>
+<button type="button" id="x-import">装入 A/B</button>
+<button type="button" id="x-demo">载入交叉样音</button>
+</div>
+<div class="fields">
+<label>起点秒 <input id="x-start" type="number" min="0" step="any" required></label>
+<label>终点秒 <input id="x-end" type="number" min=".1" step="any" required></label>
+<button type="submit">锁定设计并开始交叉听测（16 轮）</button>
+</div>
+<p class="rule-note">共同选段内，两份素材的左、右原声道共四条分别去直流；四条只用同一个增益（只衰减、不提升），增益后最高峰不超过 WAV 满刻度原上限。原左/原右分别送到输出左耳/右耳，另一输出声道为零，构成四个条件。每条件 4 轮、X 为 A/B 各两轮，四格身份独立抽取；16 个轮位的条件混排独立于 X。试听中只显示当前条件，身份与分条件成绩全部作答后才揭晓。</p>
+</fieldset>
+</form>
+<fieldset id="x-listen">
+<legend>同条件同位试听（A、B、X 共用当前条件）</legend>
+<p id="x-condition" class="condition-badge">尚未开始</p>
+<div class="deck deck-four">
+<button id="x-listen-a" data-x-source="A">试听本条件 A</button>
+<button id="x-listen-b" data-x-source="B">试听本条件 B</button>
+<button id="x-listen-x" data-x-source="X">试听 X</button>
+</div>
+<button id="x-stop" data-x-stop="yes">停止并回到片段开头</button>
+<div class="answer">
+<button id="x-answer-a" data-x-guess="A">X 是 A</button>
+<button id="x-answer-b" data-x-guess="B">X 是 B</button>
+</div>
+</fieldset>
+<button id="x-reset" hidden>放弃本场</button>
+<p id="x-status" role="status"></p>
+<section id="x-result" aria-live="polite"></section>
+<button id="x-download" hidden>下载交叉结果（JSON，含随机域记录）</button>
+</section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -181,6 +181,122 @@
         "prepare",
         "answers"
       ]
+    },
+    {
+      "id": "crossprepare",
+      "name": "交叉四声道去直流与单增益路由",
+      "entry": "room/cross-app.js",
+      "steps": [
+        "交叉素材准备",
+        "两份同采样率立体声 WAV 在共同选段内把四条原声道分别去直流",
+        "四条共用一个增益、只衰减，最高峰不超过满刻度原上限",
+        "原左/原右分别送到输出左/右耳，另一声道为零，形成四个条件"
+      ],
+      "success": "四个条件的 A/B 轨均为指定原声道落在指定耳、另一耳全零",
+      "failure": "非立体声、选段越界或四条全静音时拒绝",
+      "verification": "npm run demo -- crossprepare",
+      "module_ids": [
+        "cross-prepare",
+        "baseline",
+        "range",
+        "clip",
+        "compatibility"
+      ]
+    },
+    {
+      "id": "crossdesign",
+      "name": "四格身份序列与轮位混排锁定",
+      "entry": "room/cross-app.js",
+      "steps": [
+        "平衡随机设计",
+        "每条件四轮且 X 为 A、B 各两轮，六种平衡序列等概率",
+        "四个条件身份独立抽取，16 槽混排独立于 X",
+        "开场前锁定整场设计并记录随机域"
+      ],
+      "success": "每格可抽序列不少于四种且等概率，每个轮位 A/B 机会相同",
+      "failure": "随机数越界或轮数不满足平衡时中止",
+      "verification": "npm run demo -- crossdesign",
+      "module_ids": [
+        "cross-design",
+        "random"
+      ]
+    },
+    {
+      "id": "crossanswer",
+      "name": "交叉单轮作答锁定",
+      "entry": "room/cross-app.js",
+      "steps": [
+        "锁定单轮",
+        "同一轮 A、B、X 共用同一条件",
+        "当前条件可显示，身份与分条件成绩保密",
+        "答案记录一次并推进到下一槽"
+      ],
+      "success": "16 轮逐槽推进，重听 X 不换身份",
+      "failure": "交卷后继续作答或访问结果会拒绝",
+      "verification": "npm run demo -- crossanswer",
+      "module_ids": [
+        "cross-session",
+        "cross-design",
+        "answers"
+      ]
+    },
+    {
+      "id": "crossreveal",
+      "name": "交叉完整揭晓与共用下载",
+      "entry": "room/cross-app.js",
+      "steps": [
+        "完整揭晓",
+        "全部 16 轮作答后揭晓逐轮身份与分条件成绩",
+        "页面揭晓与 JSON 下载共用同一份本次结果"
+      ],
+      "success": "未交卷时 result() 抛错，交卷后收据含全部记录",
+      "failure": "提前揭晓被拒绝",
+      "verification": "npm run demo -- crossreveal",
+      "module_ids": [
+        "cross-session",
+        "cross-receipt",
+        "cross-results",
+        "export"
+      ]
+    },
+    {
+      "id": "crosschance",
+      "name": "交互差精确随机概率与复算域",
+      "entry": "room/cross-results.js",
+      "steps": [
+        "计算原左对原右、输出左耳对右耳命中率差及交互差",
+        "固定实际答案，枚举 6^4=1296 个本场可抽联合身份序列",
+        "报告 |交互差| 至少达到实测值的精确概率并记录复算域"
+      ],
+      "success": "同侧全中异侧全错的规范记录得到 2/1296=1/648，CLI 复算一致",
+      "failure": "作答不完整或记录类型不符时拒绝复算",
+      "verification": "npm run demo -- crosschance",
+      "module_ids": [
+        "cross-score",
+        "cross-design",
+        "cross-receipt"
+      ]
+    },
+    {
+      "id": "crossverify",
+      "name": "校准素材四声道核对与交卷复算",
+      "entry": "tools/cross-check.js",
+      "steps": [
+        "生成仅一个原声道可区分 A/B 且峰值更高的立体声 WAV",
+        "核对四种实际声道的路由、去直流、单增益与峰值上限",
+        "用同侧全中/异侧全错记录交卷并独立复算概率"
+      ],
+      "success": "34 项核对全部通过，产物写入 verify/ 且 cross-recompute 一致",
+      "failure": "任一路由/电平/概率核对失败则非零退出",
+      "verification": "npm run crosscheck",
+      "module_ids": [
+        "cross-prepare",
+        "cross-design",
+        "cross-session",
+        "cross-score",
+        "wave",
+        "wav"
+      ]
     }
   ],
   "modules": [
@@ -275,6 +391,38 @@
     {
       "id": "transport",
       "path": "room/transport.js"
+    },
+    {
+      "id": "cross-design",
+      "path": "listening/cross-design.js"
+    },
+    {
+      "id": "cross-prepare",
+      "path": "listening/cross-prepare.js"
+    },
+    {
+      "id": "cross-score",
+      "path": "listening/cross-score.js"
+    },
+    {
+      "id": "cross-receipt",
+      "path": "listening/cross-receipt.js"
+    },
+    {
+      "id": "cross-session",
+      "path": "listening/cross-session.js"
+    },
+    {
+      "id": "cross-sample",
+      "path": "room/cross-sample.js"
+    },
+    {
+      "id": "cross-results",
+      "path": "room/cross-results.js"
+    },
+    {
+      "id": "cross-app",
+      "path": "room/cross-app.js"
     }
   ],
   "complexity": {
@@ -288,7 +436,12 @@
       "answer",
       "reveal",
       "chance",
-      "receipt"
+      "receipt",
+      "cross-prepare",
+      "cross-design",
+      "cross-session",
+      "cross-score",
+      "cross-verify"
     ]
   }
 }

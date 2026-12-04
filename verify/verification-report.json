@@ -1,0 +1,580 @@
+{
+  "generatedAt": "2026-12-04T02:46:56.302Z",
+  "calibrationMaterial": {
+    "files": [
+      "verify/calib-A.wav",
+      "verify/calib-B.wav"
+    ],
+    "rate": 24000,
+    "durationSeconds": 4,
+    "design": "两份均为立体声；仅原左声道的 A/B 标记不同（880 Hz vs 1320 Hz 标记叠加在共有高电平载体上）；原右声道两素材逐样点相同且电平更低",
+    "rawLeftPeak": 0.767242,
+    "rawRightPeak": 0.179993
+  },
+  "preparation": {
+    "gain": 1,
+    "globalPeakAfterDc": 0.7672915461858114,
+    "peakAfterGain": 0.7672915458679199,
+    "ceiling": 1,
+    "channels": {
+      "A.L": {
+        "material": "A",
+        "side": "L",
+        "dcMean": -0.000049114545186360674,
+        "peakAfterDc": 0.7672915461858114,
+        "gain": 1,
+        "peakAfterGain": 0.7672915458679199
+      },
+      "A.R": {
+        "material": "A",
+        "side": "R",
+        "dcMean": 0,
+        "peakAfterDc": 0.17999267578125,
+        "gain": 1,
+        "peakAfterGain": 0.17999267578125
+      },
+      "B.L": {
+        "material": "B",
+        "side": "L",
+        "dcMean": -0.000045471827189127605,
+        "peakAfterDc": 0.7615505987803142,
+        "gain": 1,
+        "peakAfterGain": 0.7615506052970886
+      },
+      "B.R": {
+        "material": "B",
+        "side": "R",
+        "dcMean": 0,
+        "peakAfterDc": 0.17999267578125,
+        "gain": 1,
+        "peakAfterGain": 0.17999267578125
+      }
+    }
+  },
+  "routingMatrix": [
+    {
+      "condition": "OL_EL",
+      "material": "A",
+      "activeEar": "L",
+      "silentEar": "R",
+      "activeSampleMaxDiff": 0,
+      "silentPeak": 0
+    },
+    {
+      "condition": "OL_EL",
+      "material": "B",
+      "activeEar": "L",
+      "silentEar": "R",
+      "activeSampleMaxDiff": 0,
+      "silentPeak": 0
+    },
+    {
+      "condition": "OL_ER",
+      "material": "A",
+      "activeEar": "R",
+      "silentEar": "L",
+      "activeSampleMaxDiff": 0,
+      "silentPeak": 0
+    },
+    {
+      "condition": "OL_ER",
+      "material": "B",
+      "activeEar": "R",
+      "silentEar": "L",
+      "activeSampleMaxDiff": 0,
+      "silentPeak": 0
+    },
+    {
+      "condition": "OR_EL",
+      "material": "A",
+      "activeEar": "L",
+      "silentEar": "R",
+      "activeSampleMaxDiff": 0,
+      "silentPeak": 0
+    },
+    {
+      "condition": "OR_EL",
+      "material": "B",
+      "activeEar": "L",
+      "silentEar": "R",
+      "activeSampleMaxDiff": 0,
+      "silentPeak": 0
+    },
+    {
+      "condition": "OR_ER",
+      "material": "A",
+      "activeEar": "R",
+      "silentEar": "L",
+      "activeSampleMaxDiff": 0,
+      "silentPeak": 0
+    },
+    {
+      "condition": "OR_ER",
+      "material": "B",
+      "activeEar": "R",
+      "silentEar": "L",
+      "activeSampleMaxDiff": 0,
+      "silentPeak": 0
+    }
+  ],
+  "conditionWavFiles": [
+    "verify/conditions/OL_EL-A.wav",
+    "verify/conditions/OL_EL-B.wav",
+    "verify/conditions/OL_ER-A.wav",
+    "verify/conditions/OL_ER-B.wav",
+    "verify/conditions/OR_EL-A.wav",
+    "verify/conditions/OR_EL-B.wav",
+    "verify/conditions/OR_ER-A.wav",
+    "verify/conditions/OR_ER-B.wav"
+  ],
+  "scriptedRecord": {
+    "type": "scripted-verification",
+    "note": "核对用脚本记录：按锁定答案构造“原声道与输出耳侧同侧全中、异侧全错”，非真人听测",
+    "designRandom": "injected canonicalRandom = bound => bound - 1（每格抽中 BBAA=序列索引5，混排不交换）",
+    "sequenceIndices": {
+      "OL_EL": 5,
+      "OL_ER": 5,
+      "OR_EL": 5,
+      "OR_ER": 5
+    },
+    "schedule": [
+      {
+        "slot": 1,
+        "conditionId": "OL_EL",
+        "cellRound": 1
+      },
+      {
+        "slot": 2,
+        "conditionId": "OL_EL",
+        "cellRound": 2
+      },
+      {
+        "slot": 3,
+        "conditionId": "OL_EL",
+        "cellRound": 3
+      },
+      {
+        "slot": 4,
+        "conditionId": "OL_EL",
+        "cellRound": 4
+      },
+      {
+        "slot": 5,
+        "conditionId": "OL_ER",
+        "cellRound": 1
+      },
+      {
+        "slot": 6,
+        "conditionId": "OL_ER",
+        "cellRound": 2
+      },
+      {
+        "slot": 7,
+        "conditionId": "OL_ER",
+        "cellRound": 3
+      },
+      {
+        "slot": 8,
+        "conditionId": "OL_ER",
+        "cellRound": 4
+      },
+      {
+        "slot": 9,
+        "conditionId": "OR_EL",
+        "cellRound": 1
+      },
+      {
+        "slot": 10,
+        "conditionId": "OR_EL",
+        "cellRound": 2
+      },
+      {
+        "slot": 11,
+        "conditionId": "OR_EL",
+        "cellRound": 3
+      },
+      {
+        "slot": 12,
+        "conditionId": "OR_EL",
+        "cellRound": 4
+      },
+      {
+        "slot": 13,
+        "conditionId": "OR_ER",
+        "cellRound": 1
+      },
+      {
+        "slot": 14,
+        "conditionId": "OR_ER",
+        "cellRound": 2
+      },
+      {
+        "slot": 15,
+        "conditionId": "OR_ER",
+        "cellRound": 3
+      },
+      {
+        "slot": 16,
+        "conditionId": "OR_ER",
+        "cellRound": 4
+      }
+    ],
+    "hits": {
+      "OL_EL": 4,
+      "OL_ER": 0,
+      "OR_EL": 0,
+      "OR_ER": 4
+    },
+    "differences": {
+      "dOriginal": 0,
+      "dEar": 0,
+      "dInteraction": 2
+    },
+    "interactionProbability": {
+      "statistic": 2,
+      "absStatistic": 2,
+      "rule": "在 1296 个等概率联合身份序列中，满足 |交互差 D_交互| >= |实测| 的序列数 / 1296",
+      "extreme": 2,
+      "domainSize": 1296,
+      "probability": 0.0015432098765432098
+    },
+    "independentEnumeration": {
+      "extremeCount": 2,
+      "extremeTuples": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "domainSize": 1296
+    }
+  },
+  "attenuationEdge": {
+    "gain": 0.6172839669697247,
+    "peakAfterGain": 1
+  },
+  "checks": [
+    {
+      "name": "校准文件为同采样率立体声",
+      "ok": true,
+      "detail": {
+        "rate": 24000
+      }
+    },
+    {
+      "name": "校准素材仅原左声道 A/B 不同（原右逐样点相同）",
+      "ok": true,
+      "detail": {
+        "rightMaxDiff": 0,
+        "leftMaxDiff": 0.4163818359375
+      }
+    },
+    {
+      "name": "可区分的原左声道峰值更高",
+      "ok": true,
+      "detail": {
+        "rawLeftPeak": 0.7672,
+        "rawRightPeak": 0.18
+      }
+    },
+    {
+      "name": "四条共用一个增益且只衰减",
+      "ok": true,
+      "detail": {
+        "gain": 1
+      }
+    },
+    {
+      "name": "增益后最高峰不超过原上限 1.0",
+      "ok": true,
+      "detail": {
+        "peakAfterGain": 0.7672915458679199,
+        "ceiling": 1
+      }
+    },
+    {
+      "name": "共用增益后原左峰值仍高于原右（相对电平关系保留）",
+      "ok": true,
+      "detail": {
+        "leftProcessedPeak": 0.7673,
+        "rightProcessedPeak": 0.18
+      }
+    },
+    {
+      "name": "处理后原右 A/B 仍逐样点相同",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "处理后原左 A/B 仍可区分",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "独立重算的单一增益与生产模块一致",
+      "ok": true,
+      "detail": {
+        "independentGain": 1,
+        "productionGain": 1
+      }
+    },
+    {
+      "name": "OL_EL 的 A 轨：L 耳为指定原声道、另一耳全零",
+      "ok": true,
+      "detail": {
+        "activeSampleMaxDiff": 0,
+        "silentPeak": 0,
+        "sameReference": true
+      }
+    },
+    {
+      "name": "OL_EL 的 B 轨：L 耳为指定原声道、另一耳全零",
+      "ok": true,
+      "detail": {
+        "activeSampleMaxDiff": 0,
+        "silentPeak": 0,
+        "sameReference": true
+      }
+    },
+    {
+      "name": "OL_ER 的 A 轨：R 耳为指定原声道、另一耳全零",
+      "ok": true,
+      "detail": {
+        "activeSampleMaxDiff": 0,
+        "silentPeak": 0,
+        "sameReference": true
+      }
+    },
+    {
+      "name": "OL_ER 的 B 轨：R 耳为指定原声道、另一耳全零",
+      "ok": true,
+      "detail": {
+        "activeSampleMaxDiff": 0,
+        "silentPeak": 0,
+        "sameReference": true
+      }
+    },
+    {
+      "name": "OR_EL 的 A 轨：L 耳为指定原声道、另一耳全零",
+      "ok": true,
+      "detail": {
+        "activeSampleMaxDiff": 0,
+        "silentPeak": 0,
+        "sameReference": true
+      }
+    },
+    {
+      "name": "OR_EL 的 B 轨：L 耳为指定原声道、另一耳全零",
+      "ok": true,
+      "detail": {
+        "activeSampleMaxDiff": 0,
+        "silentPeak": 0,
+        "sameReference": true
+      }
+    },
+    {
+      "name": "OR_ER 的 A 轨：R 耳为指定原声道、另一耳全零",
+      "ok": true,
+      "detail": {
+        "activeSampleMaxDiff": 0,
+        "silentPeak": 0,
+        "sameReference": true
+      }
+    },
+    {
+      "name": "OR_ER 的 B 轨：R 耳为指定原声道、另一耳全零",
+      "ok": true,
+      "detail": {
+        "activeSampleMaxDiff": 0,
+        "silentPeak": 0,
+        "sameReference": true
+      }
+    },
+    {
+      "name": "落盘条件 WAV OL_EL-A.wav 回读路由正确",
+      "ok": true,
+      "detail": {
+        "rereadRate": 24000,
+        "activeRoundtripMaxDiff": 0.000018596649169921875
+      }
+    },
+    {
+      "name": "落盘条件 WAV OL_EL-B.wav 回读路由正确",
+      "ok": true,
+      "detail": {
+        "rereadRate": 24000,
+        "activeRoundtripMaxDiff": 0.000015564262866973877
+      }
+    },
+    {
+      "name": "落盘条件 WAV OL_ER-A.wav 回读路由正确",
+      "ok": true,
+      "detail": {
+        "rereadRate": 24000,
+        "activeRoundtripMaxDiff": 0.000018596649169921875
+      }
+    },
+    {
+      "name": "落盘条件 WAV OL_ER-B.wav 回读路由正确",
+      "ok": true,
+      "detail": {
+        "rereadRate": 24000,
+        "activeRoundtripMaxDiff": 0.000015564262866973877
+      }
+    },
+    {
+      "name": "落盘条件 WAV OR_EL-A.wav 回读路由正确",
+      "ok": true,
+      "detail": {
+        "rereadRate": 24000,
+        "activeRoundtripMaxDiff": 0
+      }
+    },
+    {
+      "name": "落盘条件 WAV OR_EL-B.wav 回读路由正确",
+      "ok": true,
+      "detail": {
+        "rereadRate": 24000,
+        "activeRoundtripMaxDiff": 0
+      }
+    },
+    {
+      "name": "落盘条件 WAV OR_ER-A.wav 回读路由正确",
+      "ok": true,
+      "detail": {
+        "rereadRate": 24000,
+        "activeRoundtripMaxDiff": 0
+      }
+    },
+    {
+      "name": "落盘条件 WAV OR_ER-B.wav 回读路由正确",
+      "ok": true,
+      "detail": {
+        "rereadRate": 24000,
+        "activeRoundtripMaxDiff": 0
+      }
+    },
+    {
+      "name": "强直流场景触发衰减且峰值回到原上限内",
+      "ok": true,
+      "detail": {
+        "gain": 0.6172839669697247,
+        "peakAfterGain": 1
+      }
+    },
+    {
+      "name": "衰减时四条仍共用同一增益",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "确定性锁定：四格均为 BBAA 且混排为原序",
+      "ok": true,
+      "detail": {
+        "sequenceIndices": {
+          "OL_EL": 5,
+          "OL_ER": 5,
+          "OR_EL": 5,
+          "OR_ER": 5
+        }
+      }
+    },
+    {
+      "name": "脚本记录 graded 结果：同侧两格 4/4、异侧两格 0/4",
+      "ok": true,
+      "detail": {
+        "hits": {
+          "OL_EL": 4,
+          "OL_ER": 0,
+          "OR_EL": 0,
+          "OR_ER": 4
+        },
+        "correct": 8
+      }
+    },
+    {
+      "name": "实测交互差为最大值 +2.0，原侧差与耳侧差为 0",
+      "ok": true,
+      "detail": {
+        "dOriginal": 0,
+        "dEar": 0,
+        "dInteraction": 2
+      }
+    },
+    {
+      "name": "生产枚举：交互差双侧精确概率 = 2/1296 = 1/648",
+      "ok": true,
+      "detail": {
+        "extreme": 2,
+        "domainSize": 1296,
+        "probability": 0.0015432098765432098
+      }
+    },
+    {
+      "name": "独立枚举与生产概率一致，且极端联合序列恰为 (0,0,0,0) 与 (5,5,5,5)",
+      "ok": true,
+      "detail": {
+        "independentExtremeCount": 2,
+        "independentExtremeTuples": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "下载收据复算得到同一交互概率",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "crypto 路径可锁定合法设计（四格索引 0..5、16 槽覆盖四条件各 4 次）",
+      "ok": true,
+      "detail": {
+        "sequenceIndices": {
+          "OL_EL": 3,
+          "OL_ER": 1,
+          "OR_EL": 1,
+          "OR_ER": 4
+        },
+        "schedule": [
+          "1:OL_EL#3",
+          "2:OR_EL#3",
+          "3:OR_EL#1",
+          "4:OL_ER#2",
+          "5:OL_ER#1",
+          "6:OL_ER#3",
+          "7:OL_EL#1",
+          "8:OR_ER#1",
+          "9:OR_ER#4",
+          "10:OR_ER#2",
+          "11:OR_EL#4",
+          "12:OL_EL#2",
+          "13:OL_EL#4",
+          "14:OL_ER#4",
+          "15:OR_EL#2",
+          "16:OR_ER#3"
+        ]
+      }
+    }
+  ],
+  "receiptPath": "verify/cross-receipt.json",
+  "recomputeCommand": "node tools/cross-recompute.js verify/cross-receipt.json"
+}

@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "crosscheck": "node tools/cross-check.js",
+    "cross:recompute": "node tools/cross-recompute.js"
   }
 }

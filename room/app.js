@@ -6,6 +6,7 @@ import { loadPair } from './pair.js';
 import { transport } from './transport.js';
 import { reveal } from './results.js';
 import { exportReceipt } from './export.js';
+import { initCross } from './cross-app.js';
 const el = id => document.getElementById(id);
 const audio = transport(), setup = el('setup');
 let a, b, session = null, rate, listened = new Set();
@@ -71,3 +72,21 @@ el('reset').onclick = () => { audio.stop(); session = null; el('status').textCon
 el('download').onclick = () => exportReceipt(session.result());
 setPair(sample(), '四秒合成片段');
 state();
+
+// 模式切换：普通盲听逻辑保持原样；交叉实验由 cross-app 独立持有会话。
+const modeTabs = document.querySelectorAll('.mode-tab[data-mode]');
+const modePanels = { ordinary: el('panel-ordinary'), cross: el('panel-cross') };
+modeTabs.forEach(tab => tab.addEventListener('click', () => {
+  const mode = tab.dataset.mode;
+  modeTabs.forEach(other => {
+    const selected = other === tab;
+    other.classList.toggle('active', selected);
+    other.setAttribute('aria-selected', String(selected));
+  });
+  for (const [name, panel] of Object.entries(modePanels)) panel.hidden = name !== mode;
+  window.dispatchEvent(new CustomEvent('blind:mode-change', { detail: mode }));
+}));
+window.addEventListener('blind:mode-change', event => {
+  if (event.detail === 'cross') audio.stop();
+});
+initCross(document);

@@ -1,0 +1,715 @@
+{
+  "kind": "cross-ear-channel",
+  "version": 1,
+  "recordType": "scripted-verification",
+  "note": "核对用脚本记录：按锁定答案构造“原声道与输出耳侧同侧全中、异侧全错”，非真人听测",
+  "createdAt": "2026-12-04T02:46:56.298Z",
+  "title": "耳 × 原声道 交叉盲听结果",
+  "totalRounds": 16,
+  "roundsPerCondition": 4,
+  "correct": 8,
+  "rounds": [
+    {
+      "slot": 1,
+      "conditionId": "OL_EL",
+      "conditionLabel": "原左 → 左耳",
+      "origSide": "L",
+      "earSide": "L",
+      "sameSide": true,
+      "cellRound": 1,
+      "guess": "B",
+      "identity": "B",
+      "correct": true
+    },
+    {
+      "slot": 2,
+      "conditionId": "OL_EL",
+      "conditionLabel": "原左 → 左耳",
+      "origSide": "L",
+      "earSide": "L",
+      "sameSide": true,
+      "cellRound": 2,
+      "guess": "B",
+      "identity": "B",
+      "correct": true
+    },
+    {
+      "slot": 3,
+      "conditionId": "OL_EL",
+      "conditionLabel": "原左 → 左耳",
+      "origSide": "L",
+      "earSide": "L",
+      "sameSide": true,
+      "cellRound": 3,
+      "guess": "A",
+      "identity": "A",
+      "correct": true
+    },
+    {
+      "slot": 4,
+      "conditionId": "OL_EL",
+      "conditionLabel": "原左 → 左耳",
+      "origSide": "L",
+      "earSide": "L",
+      "sameSide": true,
+      "cellRound": 4,
+      "guess": "A",
+      "identity": "A",
+      "correct": true
+    },
+    {
+      "slot": 5,
+      "conditionId": "OL_ER",
+      "conditionLabel": "原左 → 右耳",
+      "origSide": "L",
+      "earSide": "R",
+      "sameSide": false,
+      "cellRound": 1,
+      "guess": "A",
+      "identity": "B",
+      "correct": false
+    },
+    {
+      "slot": 6,
+      "conditionId": "OL_ER",
+      "conditionLabel": "原左 → 右耳",
+      "origSide": "L",
+      "earSide": "R",
+      "sameSide": false,
+      "cellRound": 2,
+      "guess": "A",
+      "identity": "B",
+      "correct": false
+    },
+    {
+      "slot": 7,
+      "conditionId": "OL_ER",
+      "conditionLabel": "原左 → 右耳",
+      "origSide": "L",
+      "earSide": "R",
+      "sameSide": false,
+      "cellRound": 3,
+      "guess": "B",
+      "identity": "A",
+      "correct": false
+    },
+    {
+      "slot": 8,
+      "conditionId": "OL_ER",
+      "conditionLabel": "原左 → 右耳",
+      "origSide": "L",
+      "earSide": "R",
+      "sameSide": false,
+      "cellRound": 4,
+      "guess": "B",
+      "identity": "A",
+      "correct": false
+    },
+    {
+      "slot": 9,
+      "conditionId": "OR_EL",
+      "conditionLabel": "原右 → 左耳",
+      "origSide": "R",
+      "earSide": "L",
+      "sameSide": false,
+      "cellRound": 1,
+      "guess": "A",
+      "identity": "B",
+      "correct": false
+    },
+    {
+      "slot": 10,
+      "conditionId": "OR_EL",
+      "conditionLabel": "原右 → 左耳",
+      "origSide": "R",
+      "earSide": "L",
+      "sameSide": false,
+      "cellRound": 2,
+      "guess": "A",
+      "identity": "B",
+      "correct": false
+    },
+    {
+      "slot": 11,
+      "conditionId": "OR_EL",
+      "conditionLabel": "原右 → 左耳",
+      "origSide": "R",
+      "earSide": "L",
+      "sameSide": false,
+      "cellRound": 3,
+      "guess": "B",
+      "identity": "A",
+      "correct": false
+    },
+    {
+      "slot": 12,
+      "conditionId": "OR_EL",
+      "conditionLabel": "原右 → 左耳",
+      "origSide": "R",
+      "earSide": "L",
+      "sameSide": false,
+      "cellRound": 4,
+      "guess": "B",
+      "identity": "A",
+      "correct": false
+    },
+    {
+      "slot": 13,
+      "conditionId": "OR_ER",
+      "conditionLabel": "原右 → 右耳",
+      "origSide": "R",
+      "earSide": "R",
+      "sameSide": true,
+      "cellRound": 1,
+      "guess": "B",
+      "identity": "B",
+      "correct": true
+    },
+    {
+      "slot": 14,
+      "conditionId": "OR_ER",
+      "conditionLabel": "原右 → 右耳",
+      "origSide": "R",
+      "earSide": "R",
+      "sameSide": true,
+      "cellRound": 2,
+      "guess": "B",
+      "identity": "B",
+      "correct": true
+    },
+    {
+      "slot": 15,
+      "conditionId": "OR_ER",
+      "conditionLabel": "原右 → 右耳",
+      "origSide": "R",
+      "earSide": "R",
+      "sameSide": true,
+      "cellRound": 3,
+      "guess": "A",
+      "identity": "A",
+      "correct": true
+    },
+    {
+      "slot": 16,
+      "conditionId": "OR_ER",
+      "conditionLabel": "原右 → 右耳",
+      "origSide": "R",
+      "earSide": "R",
+      "sameSide": true,
+      "cellRound": 4,
+      "guess": "A",
+      "identity": "A",
+      "correct": true
+    }
+  ],
+  "design": {
+    "sequenceDomain": [
+      [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      [
+        "A",
+        "B",
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "B",
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "A",
+        "A",
+        "B"
+      ],
+      [
+        "B",
+        "A",
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "B",
+        "A",
+        "A"
+      ]
+    ],
+    "positionChances": [
+      {
+        "position": 1,
+        "chanceA": 0.5,
+        "chanceB": 0.5
+      },
+      {
+        "position": 2,
+        "chanceA": 0.5,
+        "chanceB": 0.5
+      },
+      {
+        "position": 3,
+        "chanceA": 0.5,
+        "chanceB": 0.5
+      },
+      {
+        "position": 4,
+        "chanceA": 0.5,
+        "chanceB": 0.5
+      }
+    ],
+    "sequenceIndices": {
+      "OL_EL": 5,
+      "OL_ER": 5,
+      "OR_EL": 5,
+      "OR_ER": 5
+    },
+    "sequences": {
+      "OL_EL": [
+        "B",
+        "B",
+        "A",
+        "A"
+      ],
+      "OL_ER": [
+        "B",
+        "B",
+        "A",
+        "A"
+      ],
+      "OR_EL": [
+        "B",
+        "B",
+        "A",
+        "A"
+      ],
+      "OR_ER": [
+        "B",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    "schedule": [
+      {
+        "slot": 1,
+        "conditionId": "OL_EL",
+        "cellRound": 1
+      },
+      {
+        "slot": 2,
+        "conditionId": "OL_EL",
+        "cellRound": 2
+      },
+      {
+        "slot": 3,
+        "conditionId": "OL_EL",
+        "cellRound": 3
+      },
+      {
+        "slot": 4,
+        "conditionId": "OL_EL",
+        "cellRound": 4
+      },
+      {
+        "slot": 5,
+        "conditionId": "OL_ER",
+        "cellRound": 1
+      },
+      {
+        "slot": 6,
+        "conditionId": "OL_ER",
+        "cellRound": 2
+      },
+      {
+        "slot": 7,
+        "conditionId": "OL_ER",
+        "cellRound": 3
+      },
+      {
+        "slot": 8,
+        "conditionId": "OL_ER",
+        "cellRound": 4
+      },
+      {
+        "slot": 9,
+        "conditionId": "OR_EL",
+        "cellRound": 1
+      },
+      {
+        "slot": 10,
+        "conditionId": "OR_EL",
+        "cellRound": 2
+      },
+      {
+        "slot": 11,
+        "conditionId": "OR_EL",
+        "cellRound": 3
+      },
+      {
+        "slot": 12,
+        "conditionId": "OR_EL",
+        "cellRound": 4
+      },
+      {
+        "slot": 13,
+        "conditionId": "OR_ER",
+        "cellRound": 1
+      },
+      {
+        "slot": 14,
+        "conditionId": "OR_ER",
+        "cellRound": 2
+      },
+      {
+        "slot": 15,
+        "conditionId": "OR_ER",
+        "cellRound": 3
+      },
+      {
+        "slot": 16,
+        "conditionId": "OR_ER",
+        "cellRound": 4
+      }
+    ],
+    "draw": {
+      "perCellSequences": 6,
+      "sequenceProbability": 0.16666666666666666,
+      "cellsIndependent": true,
+      "jointDomainSize": 1296,
+      "jointProbability": 0.0007716049382716049,
+      "schedule": "16 个带格内轮位的令牌均匀 Fisher-Yates 混排",
+      "scheduleIndependentOfIdentity": true,
+      "rng": "注入的确定性随机函数（仅用于核对/演示）"
+    }
+  },
+  "preparation": {
+    "rate": 24000,
+    "segment": {
+      "startSample": 0,
+      "endSample": 96000
+    },
+    "startSeconds": 0,
+    "endSeconds": 4,
+    "durationSeconds": 4,
+    "ceiling": 1,
+    "ceilingMeaning": "PCM16 满刻度归一化上限 1.0（整数 32768）",
+    "gain": 1,
+    "gainRule": "四条原声道去直流后共用同一个增益，必要时衰减，最高峰不超过原上限",
+    "globalPeakAfterDc": 0.7672915461858114,
+    "peakAfterGain": 0.7672915458679199,
+    "channels": {
+      "A.L": {
+        "material": "A",
+        "side": "L",
+        "dcMean": -0.000049114545186360674,
+        "peakAfterDc": 0.7672915461858114,
+        "gain": 1,
+        "peakAfterGain": 0.7672915458679199
+      },
+      "A.R": {
+        "material": "A",
+        "side": "R",
+        "dcMean": 0,
+        "peakAfterDc": 0.17999267578125,
+        "gain": 1,
+        "peakAfterGain": 0.17999267578125
+      },
+      "B.L": {
+        "material": "B",
+        "side": "L",
+        "dcMean": -0.000045471827189127605,
+        "peakAfterDc": 0.7615505987803142,
+        "gain": 1,
+        "peakAfterGain": 0.7615506052970886
+      },
+      "B.R": {
+        "material": "B",
+        "side": "R",
+        "dcMean": 0,
+        "peakAfterDc": 0.17999267578125,
+        "gain": 1,
+        "peakAfterGain": 0.17999267578125
+      }
+    },
+    "routing": [
+      {
+        "conditionId": "OL_EL",
+        "label": "原左 → 左耳",
+        "sourceMaterialSide": "L 原声道（A/B 分别取两份素材）",
+        "nonzeroOutputChannel": "输出左耳",
+        "silentOutputChannel": "输出右耳（全零）"
+      },
+      {
+        "conditionId": "OL_ER",
+        "label": "原左 → 右耳",
+        "sourceMaterialSide": "L 原声道（A/B 分别取两份素材）",
+        "nonzeroOutputChannel": "输出右耳",
+        "silentOutputChannel": "输出左耳（全零）"
+      },
+      {
+        "conditionId": "OR_EL",
+        "label": "原右 → 左耳",
+        "sourceMaterialSide": "R 原声道（A/B 分别取两份素材）",
+        "nonzeroOutputChannel": "输出左耳",
+        "silentOutputChannel": "输出右耳（全零）"
+      },
+      {
+        "conditionId": "OR_ER",
+        "label": "原右 → 右耳",
+        "sourceMaterialSide": "R 原声道（A/B 分别取两份素材）",
+        "nonzeroOutputChannel": "输出右耳",
+        "silentOutputChannel": "输出左耳（全零）"
+      }
+    ]
+  },
+  "analysis": {
+    "hits": {
+      "OL_EL": 4,
+      "OL_ER": 0,
+      "OR_EL": 0,
+      "OR_ER": 4
+    },
+    "rate": {
+      "OL_EL": 1,
+      "OL_ER": 0,
+      "OR_EL": 0,
+      "OR_ER": 1
+    },
+    "differences": {
+      "dOriginal": 0,
+      "dEar": 0,
+      "dInteraction": 2
+    },
+    "guessByCell": {
+      "OL_EL": [
+        "B",
+        "B",
+        "A",
+        "A"
+      ],
+      "OL_ER": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "OR_EL": [
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      "OR_ER": [
+        "B",
+        "B",
+        "A",
+        "A"
+      ]
+    },
+    "random": {
+      "domain": {
+        "kind": "four-cells-independent-balanced-sequences",
+        "cells": [
+          "OL_EL",
+          "OL_ER",
+          "OR_EL",
+          "OR_ER"
+        ],
+        "sequencesPerCell": 6,
+        "identitySequences": [
+          [
+            "A",
+            "A",
+            "B",
+            "B"
+          ],
+          [
+            "A",
+            "B",
+            "A",
+            "B"
+          ],
+          [
+            "A",
+            "B",
+            "B",
+            "A"
+          ],
+          [
+            "B",
+            "A",
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "A",
+            "B",
+            "A"
+          ],
+          [
+            "B",
+            "B",
+            "A",
+            "A"
+          ]
+        ],
+        "jointDomainSize": 1296,
+        "jointProbability": 0.0007716049382716049,
+        "conditioning": "固定本场 16 个实际作答，并按已锁定混排把每格作答还原到格内轮位；枚举四格各自全部 6 条平衡身份序列的笛卡尔积",
+        "scheduleIndependentOfIdentity": true
+      },
+      "tests": {
+        "original": {
+          "statistic": 0,
+          "absStatistic": 0,
+          "rule": "在 1296 个等概率联合身份序列中，满足 |原左−原右命中率差 D_原| >= |实测| 的序列数 / 1296",
+          "extreme": 1296,
+          "domainSize": 1296,
+          "probability": 1
+        },
+        "ear": {
+          "statistic": 0,
+          "absStatistic": 0,
+          "rule": "在 1296 个等概率联合身份序列中，满足 |输出左耳−右耳命中率差 D_耳| >= |实测| 的序列数 / 1296",
+          "extreme": 1296,
+          "domainSize": 1296,
+          "probability": 1
+        },
+        "interaction": {
+          "statistic": 2,
+          "absStatistic": 2,
+          "rule": "在 1296 个等概率联合身份序列中，满足 |交互差 D_交互| >= |实测| 的序列数 / 1296",
+          "extreme": 2,
+          "domainSize": 1296,
+          "probability": 0.0015432098765432098
+        }
+      },
+      "distribution": {
+        "dOriginal": [
+          {
+            "value": -1,
+            "count": 1
+          },
+          {
+            "value": -0.75,
+            "count": 16
+          },
+          {
+            "value": -0.5,
+            "count": 100
+          },
+          {
+            "value": -0.25,
+            "count": 304
+          },
+          {
+            "value": 0,
+            "count": 454
+          },
+          {
+            "value": 0.25,
+            "count": 304
+          },
+          {
+            "value": 0.5,
+            "count": 100
+          },
+          {
+            "value": 0.75,
+            "count": 16
+          },
+          {
+            "value": 1,
+            "count": 1
+          }
+        ],
+        "dEar": [
+          {
+            "value": -1,
+            "count": 1
+          },
+          {
+            "value": -0.75,
+            "count": 16
+          },
+          {
+            "value": -0.5,
+            "count": 100
+          },
+          {
+            "value": -0.25,
+            "count": 304
+          },
+          {
+            "value": 0,
+            "count": 454
+          },
+          {
+            "value": 0.25,
+            "count": 304
+          },
+          {
+            "value": 0.5,
+            "count": 100
+          },
+          {
+            "value": 0.75,
+            "count": 16
+          },
+          {
+            "value": 1,
+            "count": 1
+          }
+        ],
+        "dInteraction": [
+          {
+            "value": -2,
+            "count": 1
+          },
+          {
+            "value": -1.5,
+            "count": 16
+          },
+          {
+            "value": -1,
+            "count": 100
+          },
+          {
+            "value": -0.5,
+            "count": 304
+          },
+          {
+            "value": 0,
+            "count": 454
+          },
+          {
+            "value": 0.5,
+            "count": 304
+          },
+          {
+            "value": 1,
+            "count": 100
+          },
+          {
+            "value": 1.5,
+            "count": 16
+          },
+          {
+            "value": 2,
+            "count": 1
+          }
+        ]
+      }
+    }
+  },
+  "download": {
+    "filename": "cross-ear-channel-result.json"
+  }
+}
