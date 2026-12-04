@@ -9,6 +9,8 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "demo": "node tools/demo.js"
+    "demo": "node tools/demo.js",
+    "verify": "node tools/verify-handoff.js",
+    "smoke": "node tools/dom-smoke.js"
   }
 }

@@ -4,6 +4,7 @@ import { prepare } from '../listening/prepare.js';
 import { measure } from '../listening/measure.js';
 import { wave } from '../listening/wave.js';
 import { openSession } from '../listening/session.js';
+import { numericReport } from './handoff-lab.js';
 const [a, b] = sample();
 const ready = () => prepare(a, b, { start: .25, end: 2 });
 const create = () => openSession(ready(), 4, n => n - 1);
@@ -28,5 +29,19 @@ export const scenarios = {
   answer() { const s = create(); s.submit('A'); return s.status(); },
   reveal() { const s = create(); try { return s.result(); } catch (error) { return { locked: true, reason: error.message }; } },
   chance() { const r = complete(); return { correct: r.correct, probability: r.probability }; },
-  receipt() { return complete(); }
+  receipt() { return complete(); },
+  handoff() {
+    const r = numericReport();
+    return {
+      inputRate: r.inputRate, newRate: r.newRate,
+      freezeSample: r.freezeSample, resumeSample: r.resumeSample,
+      positionErrorUs: Number((r.positionErrorSeconds * 1e6).toFixed(3)),
+      oneNewIntervalUs: Number((r.oneNewIntervalSeconds * 1e6).toFixed(3)),
+      aliasRejectionDb: Number(r.alias.rejectionDb.toFixed(2)),
+      aliasMeets45Db: r.aliasMeets45Db,
+      naiveControlDb: Number(r.naiveControlDb.toFixed(2)),
+      markersExact: r.markersExact,
+      levelNeutral: r.levelNeutral
+    };
+  }
 };
