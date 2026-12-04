@@ -46,6 +46,30 @@
     {
       "workflow_id": "receipt",
       "command": "npm run demo -- receipt"
+    },
+    {
+      "workflow_id": "validation-layout",
+      "command": "npm run demo -- validationLayout"
+    },
+    {
+      "workflow_id": "validation-matching",
+      "command": "npm run demo -- validationMatching"
+    },
+    {
+      "workflow_id": "validation-blind",
+      "command": "npm run demo -- validationBlind"
+    },
+    {
+      "workflow_id": "validation-pass",
+      "command": "npm run demo -- validationPass"
+    },
+    {
+      "workflow_id": "validation-gate",
+      "command": "npm run demo -- validationGate"
+    },
+    {
+      "workflow_id": "validation-check",
+      "command": "npm run check"
     }
   ]
 }

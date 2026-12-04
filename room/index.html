@@ -1,4 +1,15 @@
 <!doctype html><html lang="zh-CN"><head><base href="/room/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>双带盲听室</title><link rel="stylesheet" href="style.css"></head><body><main><header><h1>双带盲听室</h1><output id="count"></output></header>
-<form id="start-form"><fieldset id="setup"><legend>试听片段</legend><p id="pair"></p><div class="fields"><label>A <input id="a" type="file" accept=".wav"></label><label>B <input id="b" type="file" accept=".wav"></label><button type="button" id="import">装入 A/B</button><button type="button" id="demo">载入样音</button></div>
-<div class="fields"><label>起点秒 <input id="start" type="number" min="0" step="any" required></label><label>终点秒 <input id="end" type="number" min=".1" step="any" required></label><label>听测轮数 <select id="rounds"><option>4</option><option>8</option><option>12</option><option>16</option><option>20</option><option>24</option></select></label><button>开始匹配并盲听</button></div></fieldset></form>
+<form id="start-form"><fieldset id="setup"><legend>试听片段</legend><p id="pair"></p>
+<div class="fields"><label>A <input id="a" type="file" accept=".wav"></label><label>B <input id="b" type="file" accept=".wav"></label><button type="button" id="import">装入 A/B</button><button type="button" id="demo">载入样音</button></div>
+<div class="fields"><label>起点秒 <input id="start" type="number" min="0" step="any" required></label><label>终点秒 <input id="end" type="number" min=".1" step="any" required></label><label>正式轮数 <select id="rounds"><option>4</option><option>8</option><option>12</option><option>16</option><option>20</option><option>24</option></select></label></div>
+<div class="fields validation-toggle"><label><input id="validate-enabled" type="checkbox"> 加开可选校验轮（另选一对已知易分辨的对照片段）</label></div>
+<div id="validation-fields" hidden>
+<p id="validation-pair">尚未装入校验对照素材</p>
+<div class="fields"><label>对照 A <input id="va" type="file" accept=".wav"></label><label>对照 B <input id="vb" type="file" accept=".wav"></label><button type="button" id="import-validation">装入对照 A/B</button><button type="button" id="demo-validation">载入对照样音</button></div>
+<div class="fields"><label>对照起点秒 <input id="vstart" type="number" min="0" step="any" value="0" required></label><label>校验轮数 <select id="vrounds"><option value="2">2 轮</option><option value="4">4 轮</option></select></label><label>开场锁定最低命中 <select id="vmin"></select></label></div>
+<p id="validation-hint" class="hint"></p>
+<p class="hint">对照选段与正式选段使用相同采样率、声道数和选中样点数，两对可各自选择起点；四条选段会统一到同一个尽可能高的合并声道 RMS（目标上限 0.12、峰值不超过 96%，各条只调固定增益）。校验轮首尾只能是正式轮，两次校验之间至少隔两轮正式轮，所有合法插入位置组合等概率随机；排不下的设置请在开场前重选。</p>
+</div>
+<div class="fields"><button type="submit">开始匹配并盲听</button></div>
+</fieldset></form>
 <fieldset id="listen"><legend>同位试听</legend><div class="deck"><button data-source="A">试听 A</button><button data-source="B">试听 B</button><button data-source="X">试听 X</button></div><button data-stop="yes">停止并回到片段开头</button><div class="answer"><button id="answer-a" data-guess="A">X 是 A</button><button id="answer-b" data-guess="B">X 是 B</button></div></fieldset><button id="reset" hidden>放弃本场</button><p id="status" role="status"></p><section id="result" aria-live="polite"></section><button id="download" hidden>下载听测结果</button></main><script type="module" src="app.js"></script></body></html>

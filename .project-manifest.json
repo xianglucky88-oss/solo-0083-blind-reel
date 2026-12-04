@@ -181,6 +181,30 @@
         "prepare",
         "answers"
       ]
+    },
+    {
+      "id": "validation",
+      "name": "可选校验轮",
+      "entry": "room/app.js",
+      "steps": [
+        "开场前另选一对已知易分辨的对照片段，与正式 A/B 同采样率、同声道数、同样选中样点数，两对各自选起点",
+        "四条选段沿用去直流与静音门槛，统一到同一个尽可能高的合并声道 RMS（目标上限 0.12、峰值 96%），各条只调固定增益",
+        "正式轮沿用现有规格，另加 2 或 4 轮校验；首尾只能是正式轮，两次校验之间至少隔两轮正式轮，合法插入位置组合等概率",
+        "正式组与校验组各自等量且独立分配隐藏 A/B，同一试听提交入口，揭晓前进度、规格与下载不透露校验位置",
+        "全部作答后分列两组答案与命中；校验命中低于开场锁定最低值时保留两组作答、标注未通过校验并停止给出正式轮随机概率"
+      ],
+      "success": "校验通过时列明两组结果并只按正式轮平衡口径给概率；未通过时两组作答与下载保留、概率停止给出",
+      "failure": "排不下或规格/电平不满足时在开场前提示重选，不开场",
+      "verification": "npm run check && npm run demo -- validationLayout",
+      "module_ids": [
+        "layout",
+        "session",
+        "prepare",
+        "gains",
+        "receipt",
+        "order",
+        "policy"
+      ]
     }
   ],
   "modules": [
@@ -219,6 +243,10 @@
     {
       "id": "gains",
       "path": "listening/gains.js"
+    },
+    {
+      "id": "layout",
+      "path": "listening/layout.js"
     },
     {
       "id": "measure",
@@ -288,7 +316,8 @@
       "answer",
       "reveal",
       "chance",
-      "receipt"
+      "receipt",
+      "validation"
     ]
   }
 }

@@ -13,3 +13,12 @@ button { border: 1px solid #81683e; border-radius: 4px; padding: 5px 10px; backg
 button:disabled { opacity: .5; cursor: default; }
 input[type=number] { width: 6em; }
 input[type=file] { max-width: 15em; }
+.hint { color: #6b5a3e; font-size: .92rem; line-height: 1.5; }
+.validation-toggle label { font-weight: 600; }
+#validation-fields { border-top: 1px dashed #a18a64; padding-top: 6px; }
+#result h2 { font-size: 1.25rem; }
+#result h3 { margin: 16px 0 6px; font-size: 1.05rem; }
+#result ol { margin: 0 0 10px; padding-left: 1.5em; line-height: 1.7; }
+.gate-fail { border: 1px solid #a33a2c; background: #f6d9d4; color: #7a1f16; padding: 10px 12px; border-radius: 4px; font-weight: 600; line-height: 1.5; }
+.gate-pass { border: 1px solid #4a7a3a; background: #dfeed6; color: #2c521f; padding: 10px 12px; border-radius: 4px; font-weight: 600; line-height: 1.5; }
+.chance-line { font-weight: 600; }
