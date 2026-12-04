@@ -5,7 +5,7 @@
   ],
   "build_command": "npm run build",
   "run_command": "npm start",
-  "testing": "deferred",
+  "testing": "node:test",
   "workflow_checks": [
     {
       "workflow_id": "import",
@@ -46,6 +46,22 @@
     {
       "workflow_id": "receipt",
       "command": "npm run demo -- receipt"
+    },
+    {
+      "workflow_id": "band-splice",
+      "command": "npm run demo -- bandBoundary"
+    },
+    {
+      "workflow_id": "band-gain",
+      "command": "npm run demo -- sharedGain"
+    },
+    {
+      "workflow_id": "band-session",
+      "command": "npm run demo -- bandSession"
+    },
+    {
+      "workflow_id": "band-verdict",
+      "command": "npm run demo -- bandVerdict"
     }
   ]
 }

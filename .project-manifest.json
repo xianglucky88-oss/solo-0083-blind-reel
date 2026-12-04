@@ -181,6 +181,74 @@
         "prepare",
         "answers"
       ]
+    },
+    {
+      "id": "band-splice",
+      "name": "分带频点替换",
+      "entry": "room/app.js",
+      "steps": [
+        "划分频带",
+        "仅替换该带频点并对称处理负频点"
+      ],
+      "success": "分界归上带，样帧数与对齐时间不变",
+      "failure": "分界非法或带空时拒绝",
+      "verification": "npm run demo -- bandBoundary",
+      "module_ids": [
+        "spectrum",
+        "bands",
+        "splice"
+      ]
+    },
+    {
+      "id": "band-gain",
+      "name": "去直流与共同增益",
+      "entry": "room/app.js",
+      "steps": [
+        "去直流偏置",
+        "全部版本共用一个受原峰值限制的线性增益"
+      ],
+      "success": "高峰版本只能让所有版本一起降低增益",
+      "failure": "禁止分别归一化，增益不得大于 1",
+      "verification": "npm run demo -- sharedGain",
+      "module_ids": [
+        "shared-gain",
+        "measure",
+        "scale"
+      ]
+    },
+    {
+      "id": "band-session",
+      "name": "分带平衡盲轮与闭卷",
+      "entry": "room/app.js",
+      "steps": [
+        "各带独立 8 轮 4A4B",
+        "最后一带交卷前不揭晓成绩"
+      ],
+      "success": "每轮只用本带素材，A 始终为原 A",
+      "failure": "提前揭晓一律拒绝",
+      "verification": "npm run demo -- bandSession",
+      "module_ids": [
+        "band-session",
+        "order",
+        "significance"
+      ]
+    },
+    {
+      "id": "band-verdict",
+      "name": "临界值复算与族系误报",
+      "entry": "room/app.js",
+      "steps": [
+        "按实际答案计算平衡尾概率",
+        "按 alpha/带数 共同临界值判定"
+      ],
+      "success": "两带全中通过、四带全中不通过",
+      "failure": "全带不可辨别时任一误报不超过 alpha",
+      "verification": "npm run demo -- bandVerdict",
+      "module_ids": [
+        "significance",
+        "chance",
+        "combinations"
+      ]
     }
   ],
   "modules": [
@@ -275,6 +343,38 @@
     {
       "id": "transport",
       "path": "room/transport.js"
+    },
+    {
+      "id": "spectrum",
+      "path": "listening/spectrum.js"
+    },
+    {
+      "id": "bands",
+      "path": "listening/bands.js"
+    },
+    {
+      "id": "splice",
+      "path": "listening/splice.js"
+    },
+    {
+      "id": "shared-gain",
+      "path": "listening/shared-gain.js"
+    },
+    {
+      "id": "band-prepare",
+      "path": "listening/band-prepare.js"
+    },
+    {
+      "id": "significance",
+      "path": "listening/significance.js"
+    },
+    {
+      "id": "band-session",
+      "path": "listening/band-session.js"
+    },
+    {
+      "id": "band-receipt",
+      "path": "listening/band-receipt.js"
     }
   ],
   "complexity": {
@@ -288,7 +388,11 @@
       "answer",
       "reveal",
       "chance",
-      "receipt"
+      "receipt",
+      "band-splice",
+      "band-gain",
+      "band-session",
+      "band-verdict"
     ]
   }
 }
