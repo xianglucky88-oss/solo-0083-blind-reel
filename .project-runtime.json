@@ -36,6 +36,10 @@
       "command": "npm run demo -- answer"
     },
     {
+      "workflow_id": "coverage",
+      "command": "npm run demo -- coverage"
+    },
+    {
       "workflow_id": "reveal",
       "command": "npm run demo -- reveal"
     },

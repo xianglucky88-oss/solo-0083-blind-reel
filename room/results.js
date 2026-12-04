@@ -6,7 +6,8 @@ export function reveal(root, result) {
   const order = document.createElement('ol');
   result.rounds.forEach(row => {
     const line = document.createElement('li');
-    line.textContent = `选择 ${row.guess}，实际 ${row.identity} · ${row.correct ? '命中' : '未命中'}`;
+    const heard = row.coverage ? ['A', 'B', 'X'].map(choice => `${choice} ${(row.coverage[choice].ms / 1000).toFixed(2)}s`).join(' / ') : '';
+    line.textContent = `选择 ${row.guess}，实际 ${row.identity} · ${row.correct ? '命中' : '未命中'}${heard ? ` · 覆盖 ${heard}` : ''}`;
     order.append(line);
   });
   root.replaceChildren(score, method, order);

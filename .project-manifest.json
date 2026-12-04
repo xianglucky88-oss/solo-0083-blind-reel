@@ -129,6 +129,24 @@
       ]
     },
     {
+      "id": "coverage",
+      "name": "最低试听覆盖",
+      "entry": "room/app.js",
+      "steps": [
+        "开场设定最低试听覆盖",
+        "三路实际输出覆盖达标后才接受作答"
+      ],
+      "success": "三路覆盖都达标后当轮答案有效",
+      "failure": "任一路不足时拒答且不改变播放、轮号或 X",
+      "verification": "npm run demo -- coverage",
+      "module_ids": [
+        "coverage",
+        "session",
+        "transport",
+        "receipt"
+      ]
+    },
+    {
       "id": "reveal",
       "name": "完整揭晓",
       "entry": "room/app.js",
@@ -209,6 +227,10 @@
       "path": "listening/combinations.js"
     },
     {
+      "id": "coverage",
+      "path": "listening/coverage.js"
+    },
+    {
       "id": "compatibility",
       "path": "listening/compatibility.js"
     },
@@ -285,6 +307,7 @@
       "matching",
       "order",
       "switch",
+      "coverage",
       "answer",
       "reveal",
       "chance",
