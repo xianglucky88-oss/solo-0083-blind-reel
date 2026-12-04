@@ -181,6 +181,34 @@
         "prepare",
         "answers"
       ]
+    },
+    {
+      "id": "compact",
+      "name": "共同静音紧缩",
+      "entry": "room/app.js",
+      "steps": [
+        "设置共同静音幅值阈值、最短持续、两端保留与最少压减",
+        "仅两份素材全部声道同时低于阈值的等待按同一区间删样",
+        "原范围与紧缩后均满足最短试听，压减不足时说明原因并阻止开场",
+        "按原素材时间跳转与显示，切 A/B/X 保持同一共同原位置",
+        "揭晓后核对实际保留区段与压减时长"
+      ],
+      "success": "两处可缩短等待与一处单声道发声选段核对通过（npm run verify:compact，35 项断言）",
+      "failure": "达不到最低压减量或处理后短于 0.1 秒时说明原因并阻止开场；关闭模式仍走原流程",
+      "verification": "npm run demo -- compact",
+      "module_ids": [
+        "compact",
+        "prepare",
+        "range",
+        "clip",
+        "baseline",
+        "measure",
+        "gains",
+        "transport",
+        "session",
+        "receipt",
+        "results"
+      ]
     }
   ],
   "modules": [
@@ -211,6 +239,10 @@
     {
       "id": "compatibility",
       "path": "listening/compatibility.js"
+    },
+    {
+      "id": "compact",
+      "path": "listening/compact.js"
     },
     {
       "id": "format",
@@ -281,6 +313,7 @@
     "mechanisms": [
       "import",
       "range",
+      "compact",
       "offset",
       "matching",
       "order",

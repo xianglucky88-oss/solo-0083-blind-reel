@@ -13,3 +13,16 @@ button { border: 1px solid #81683e; border-radius: 4px; padding: 5px 10px; backg
 button:disabled { opacity: .5; cursor: default; }
 input[type=number] { width: 6em; }
 input[type=file] { max-width: 15em; }
+#compact-setup { margin: 10px 0 0; border-style: dashed; }
+#compact-setup legend { padding: 0 6px; font-weight: 600; }
+label.check { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.hint { font-size: .85rem; color: #6d5a3c; margin: 4px 0 0; line-height: 1.5; }
+.position-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 10px 0; font-size: 1.05rem; }
+#position { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.15rem; background: #fff8e7; border: 1px solid #a18a64; border-radius: 4px; padding: 2px 8px; }
+.seek { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+.seek input { width: 9em; }
+.compact-report { margin: 14px 0; padding: 12px 14px; border: 1px solid #a18a64; border-radius: 4px; background: #fff8e7; }
+.compact-report h3 { margin: 0 0 6px; }
+.compact-report table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.compact-report th, .compact-report td { border: 1px solid #d3c19a; padding: 4px 8px; text-align: left; font-variant-numeric: tabular-nums; }
+.compact-report th { background: #f0e2c2; }

@@ -1,4 +1,72 @@
-<!doctype html><html lang="zh-CN"><head><base href="/room/"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>双带盲听室</title><link rel="stylesheet" href="style.css"></head><body><main><header><h1>双带盲听室</h1><output id="count"></output></header>
-<form id="start-form"><fieldset id="setup"><legend>试听片段</legend><p id="pair"></p><div class="fields"><label>A <input id="a" type="file" accept=".wav"></label><label>B <input id="b" type="file" accept=".wav"></label><button type="button" id="import">装入 A/B</button><button type="button" id="demo">载入样音</button></div>
-<div class="fields"><label>起点秒 <input id="start" type="number" min="0" step="any" required></label><label>终点秒 <input id="end" type="number" min=".1" step="any" required></label><label>听测轮数 <select id="rounds"><option>4</option><option>8</option><option>12</option><option>16</option><option>20</option><option>24</option></select></label><button>开始匹配并盲听</button></div></fieldset></form>
-<fieldset id="listen"><legend>同位试听</legend><div class="deck"><button data-source="A">试听 A</button><button data-source="B">试听 B</button><button data-source="X">试听 X</button></div><button data-stop="yes">停止并回到片段开头</button><div class="answer"><button id="answer-a" data-guess="A">X 是 A</button><button id="answer-b" data-guess="B">X 是 B</button></div></fieldset><button id="reset" hidden>放弃本场</button><p id="status" role="status"></p><section id="result" aria-live="polite"></section><button id="download" hidden>下载听测结果</button></main><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/room/">
+<title>双带盲听室</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <h1>双带盲听室</h1>
+  <output id="count"></output>
+</header>
+<form id="start-form">
+  <fieldset id="setup">
+    <legend>试听片段</legend>
+    <p id="pair"></p>
+    <div class="fields">
+      <label>A <input id="a" type="file" accept=".wav"></label>
+      <label>B <input id="b" type="file" accept=".wav"></label>
+      <button type="button" id="import">装入 A/B</button>
+      <button type="button" id="demo">载入样音</button>
+    </div>
+    <div class="fields">
+      <label>起点秒 <input id="start" type="number" min="0" step="any" required></label>
+      <label>终点秒 <input id="end" type="number" min=".1" step="any" required></label>
+      <label>听测轮数 <select id="rounds"><option>4</option><option>8</option><option>12</option><option>16</option><option>20</option><option>24</option></select></label>
+      <button>开始匹配并盲听</button>
+    </div>
+    <fieldset id="compact-setup">
+      <legend>可选：共同静音紧缩（A/B 同位置删同样样点）</legend>
+      <div class="fields">
+        <label class="check"><input id="compact-enabled" type="checkbox"> 启用静音紧缩</label>
+        <label>共同静音幅值阈值 <input id="compact-threshold" type="number" min="0" max="1" step="0.001" value="0.02" disabled></label>
+        <label>最短持续秒 <input id="compact-min" type="number" min="0" step="any" value="0.5" disabled></label>
+        <label>每处两端至少留秒 <input id="compact-guard" type="number" min="0" step="any" value="0.1" disabled></label>
+        <label>整段至少缩短秒 <input id="compact-min-reduction" type="number" min="0" step="any" value="1" disabled></label>
+      </div>
+      <p class="hint">仅当两份素材在同一位置的全部声道都持续低于幅值阈值时才删样；每处删除区间 A/B 完全相同。参数在开场时固定，达不到最低压减量或处理后短于 0.1 秒会说明原因并阻止开场。</p>
+    </fieldset>
+  </fieldset>
+</form>
+<fieldset id="listen">
+  <legend>同位试听</legend>
+  <div class="deck">
+    <button data-source="A">试听 A</button>
+    <button data-source="B">试听 B</button>
+    <button data-source="X">试听 X</button>
+  </div>
+  <div class="position-row">
+    <span>原素材时间 <output id="position" aria-live="off">0:00.000</output></span>
+    <form id="seek-form" class="seek">
+      <label>跳到原时间秒 <input id="seek-time" type="number" min="0" step="any" value="0"></label>
+      <button type="submit" id="seek-go">跳转</button>
+    </form>
+  </div>
+  <button data-stop="yes">停止并回到片段开头</button>
+  <div class="answer">
+    <button id="answer-a" data-guess="A">X 是 A</button>
+    <button id="answer-b" data-guess="B">X 是 B</button>
+  </div>
+</fieldset>
+<button id="reset" hidden>放弃本场</button>
+<p id="status" role="status"></p>
+<section id="result" aria-live="polite"></section>
+<button id="download" hidden>下载听测结果</button>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
