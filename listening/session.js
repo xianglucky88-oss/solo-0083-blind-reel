@@ -1,13 +1,17 @@
 import { balanced } from './order.js';
 import { answer } from './answers.js';
 import { receipt } from './receipt.js';
-export function openSession(prepared, count, random) {
+import { openMakeupSession } from './makeup.js';
+export { openMakeupSession };
+export function openSession(prepared, count, random, options = {}) {
+  if (options.makeup) return openMakeupSession(prepared, count, random);
   const order = balanced(count, random), guesses = [];
   let completed = null;
   const active = () => guesses.length < count;
   function requireActive() { if (!active()) throw Error('听测已交卷'); }
   return Object.freeze({
-    status: () => ({ count, answered: guesses.length, phase: active() ? 'listening' : 'revealed' }),
+    mode: 'normal',
+    status: () => ({ mode: 'normal', count, answered: guesses.length, phase: active() ? 'listening' : 'revealed' }),
     audio(choice) {
       requireActive();
       if (!['A', 'B', 'X'].includes(choice)) throw Error('未知试听源');

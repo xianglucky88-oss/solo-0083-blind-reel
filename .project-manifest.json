@@ -181,6 +181,30 @@
         "prepare",
         "answers"
       ]
+    },
+    {
+      "id": "makeup",
+      "name": "盲补听模式",
+      "entry": "room/app.js",
+      "steps": [
+        "开场仍等概率抽取 A、B 各半的固定轮序",
+        "首遍逐轮作答或搁置，已答锁定",
+        "搁置轮按原顺序各补听一次，可作答或最终弃答",
+        "X 样点确实输出才取得资格，补听接上搁置位置",
+        "全部作答或弃答后按原轮位揭晓，弃答占平衡名额"
+      ],
+      "success": "四轮固定 A,A,B,B 验收为三次命中、随机匹配概率 1/6，第2轮弃答且迟来启动被隔离",
+      "failure": "未输出样点的启动取得资格、晚到启动发声或改写位置、弃答未计入平衡概率",
+      "verification": "npm run acceptance",
+      "module_ids": [
+        "makeup",
+        "session",
+        "order",
+        "chance",
+        "receipt",
+        "reel",
+        "transport"
+      ]
     }
   ],
   "modules": [
@@ -265,6 +289,10 @@
       "path": "listening/session.js"
     },
     {
+      "id": "makeup",
+      "path": "listening/makeup.js"
+    },
+    {
       "id": "wave",
       "path": "listening/wave.js"
     },
@@ -275,6 +303,10 @@
     {
       "id": "transport",
       "path": "room/transport.js"
+    },
+    {
+      "id": "reel",
+      "path": "room/reel.js"
     }
   ],
   "complexity": {

@@ -4,6 +4,7 @@ import { prepare } from '../listening/prepare.js';
 import { measure } from '../listening/measure.js';
 import { wave } from '../listening/wave.js';
 import { openSession } from '../listening/session.js';
+import { runMakeupAcceptance } from './makeup-check.js';
 const [a, b] = sample();
 const ready = () => prepare(a, b, { start: .25, end: 2 });
 const create = () => openSession(ready(), 4, n => n - 1);
@@ -28,5 +29,13 @@ export const scenarios = {
   answer() { const s = create(); s.submit('A'); return s.status(); },
   reveal() { const s = create(); try { return s.result(); } catch (error) { return { locked: true, reason: error.message }; } },
   chance() { const r = complete(); return { correct: r.correct, probability: r.probability }; },
-  receipt() { return complete(); }
+  receipt() { return complete(); },
+  async makeup() {
+    const report = await runMakeupAcceptance();
+    if (!report.ok) {
+      const labels = report.checks.filter(c => !c.ok).map(c => c.label).join('；');
+      throw Error(`盲补听验收未通过${labels ? `：${labels}` : ''}${report.fatal ? `（${report.fatal.message}）` : ''}`);
+    }
+    return report;
+  }
 };
