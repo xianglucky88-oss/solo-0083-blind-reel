@@ -13,3 +13,24 @@ button { border: 1px solid #81683e; border-radius: 4px; padding: 5px 10px; backg
 button:disabled { opacity: .5; cursor: default; }
 input[type=number] { width: 6em; }
 input[type=file] { max-width: 15em; }
+.rule-fields { align-items: center; }
+.rule-preview { font-size: .92rem; color: #5b4423; background: #f3e3bd; border: 1px dashed #a18a64; border-radius: 4px; padding: 4px 8px; }
+.rule-note, .plan-note { font-size: .86rem; color: #6b5636; line-height: 1.5; }
+#planner { background: #fdf6e3; }
+.planner-fields label { display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.planner-fields input { width: 11em; }
+.plan-status { font-weight: 600; min-height: 1.2em; }
+.plan-banner { border-radius: 4px; padding: 10px 12px; line-height: 1.6; }
+.plan-ok { background: #e4efd6; border: 1px solid #6f8f4e; color: #33471d; }
+.plan-none { background: #f6e0d2; border: 1px solid #b06a3c; color: #6b3315; }
+.plan-table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .86rem; }
+.plan-table th, .plan-table td { border: 1px solid #c3ac7e; padding: 6px 8px; text-align: left; vertical-align: top; }
+.plan-table th { background: #ebcd8c; }
+.plan-table td.num, .plan-table th:nth-child(2), .plan-table th:nth-child(3), .plan-table th:nth-child(4), .plan-table th:nth-child(5) { text-align: right; }
+.plan-table tr.plan-recommend { background: #e4efd6; font-weight: 600; }
+.plan-key { color: #2f5d16; font-weight: 700; }
+.plan-ok-text { color: #33471d; }
+.plan-error { color: #8a3b16; }
+.exact-fraction { font-variant-numeric: tabular-nums; font-weight: 600; }
+.rule-line, .method-line { font-size: .92rem; color: #5b4423; line-height: 1.55; }
+.round-list { line-height: 1.7; }
