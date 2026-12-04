@@ -75,6 +75,25 @@
       ]
     },
     {
+      "id": "calibration",
+      "name": "B 轨时变校准",
+      "entry": "room/app.js",
+      "steps": [
+        "选择互不重叠且两侧有声的校准小段",
+        "仅对 B 施加逐样点额外增益，A 保持原样",
+        "段内 RMS 差在容差内，全区限速且峰值不超过 96%"
+      ],
+      "success": "校准条件可同时满足并用于预听与盲听",
+      "failure": "静音段要求重选；限速或峰值相冲时拒绝开测，不削峰",
+      "verification": "npm run demo -- calibration",
+      "module_ids": [
+        "calibration",
+        "prepare",
+        "measure",
+        "policy"
+      ]
+    },
+    {
       "id": "order",
       "name": "平衡盲轮",
       "entry": "room/app.js",
@@ -221,6 +240,10 @@
       "path": "listening/gains.js"
     },
     {
+      "id": "calibration",
+      "path": "listening/calibration.js"
+    },
+    {
       "id": "measure",
       "path": "listening/measure.js"
     },
@@ -273,6 +296,10 @@
       "path": "room/pair-view.js"
     },
     {
+      "id": "calibration-ui",
+      "path": "room/calibration-ui.js"
+    },
+    {
       "id": "transport",
       "path": "room/transport.js"
     }
@@ -283,6 +310,7 @@
       "range",
       "offset",
       "matching",
+      "calibration",
       "order",
       "switch",
       "answer",

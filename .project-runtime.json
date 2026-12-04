@@ -24,6 +24,22 @@
       "command": "npm run demo -- matching"
     },
     {
+      "workflow_id": "calibration",
+      "command": "npm run demo -- calibration"
+    },
+    {
+      "workflow_id": "calibration-silence",
+      "command": "npm run demo -- calibrationSilence"
+    },
+    {
+      "workflow_id": "calibration-slew",
+      "command": "npm run demo -- calibrationSlew"
+    },
+    {
+      "workflow_id": "calibration-peak",
+      "command": "npm run demo -- calibrationPeak"
+    },
+    {
       "workflow_id": "order",
       "command": "npm run demo -- order"
     },
